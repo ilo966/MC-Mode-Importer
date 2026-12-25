@@ -1,9 +1,14 @@
 name: Build MC Mode Importer
+
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['lib/**', 'pubspec.yaml', '.github/workflows/build.yml']
+    paths:
+      - 'lib/**'
+      - 'pubspec.yaml'
+      - '.github/workflows/build.yml'
+
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -12,12 +17,15 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+      - name: Generate Android platform project
+        run: flutter create --platforms=android --project-name=mc_mode_importer --org=com.mcmodeimporter --no-pub .
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
           name: mc-mode-importer-android
           path: build/app/outputs/flutter-apk/app-release.apk
+
   windows:
     runs-on: windows-latest
     steps:
@@ -25,6 +33,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+      - name: Generate Windows platform project
+        run: flutter create --platforms=windows --project-name=mc_mode_importer --org=com.mcmodeimporter --no-pub .
       - run: flutter pub get
       - run: flutter build windows --release
       - uses: actions/upload-artifact@v4
