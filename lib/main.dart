@@ -161,7 +161,7 @@ class _LibraryPageState extends State<LibraryPage> {
               Row(children: [
                 Expanded(child: formatCard('JAVA', '.jar mods', Icons.extension_rounded)),
                 const SizedBox(width: 12),
-                Expanded(child: formatCard('BEDROCK', 'Add-ons & worlds', Icons.cube_rounded)),
+                Expanded(child: formatCard('BEDROCK', 'Add-ons & worlds', Icons.view_in_ar_rounded)),
               ]),
               const SizedBox(height: 28),
               Row(children: [
