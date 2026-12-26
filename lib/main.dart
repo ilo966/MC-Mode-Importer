@@ -65,8 +65,7 @@ class _LibraryPageState extends State<LibraryPage> {
     if (importing) return;
     try {
       final picked = await FilePicker.platform.pickFiles(
-        allowMultiple: true, withData: true, type: FileType.custom,
-        allowedExtensions: formats.toList(),
+        allowMultiple: true, withData: true, type: FileType.any,
       );
       if (picked == null) return;
       setState(() => importing = true);
