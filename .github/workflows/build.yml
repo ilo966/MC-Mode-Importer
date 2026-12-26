@@ -30,14 +30,14 @@ jobs:
           if app_kts.exists():
               text = app_kts.read_text()
               import re
-              text, count = re.subn(r"compileSdk\\s*=\\s*.*", "compileSdk = 36", text, count=1)
+              text, count = re.subn(r"compileSdk\s*=\s*.*", "compileSdk = 36", text, count=1)
               if count == 0:
                   raise SystemExit("Could not find app compileSdk setting")
               app_kts.write_text(text)
           elif app_groovy.exists():
               text = app_groovy.read_text()
               import re
-              text, count = re.subn(r"compileSdkVersion\\s+.*", "compileSdkVersion 36", text, count=1)
+              text, count = re.subn(r"compileSdkVersion\s+.*", "compileSdkVersion 36", text, count=1)
               if count == 0:
                   raise SystemExit("Could not find app compileSdk setting")
               app_groovy.write_text(text)
@@ -48,7 +48,7 @@ jobs:
           if not root.exists():
               raise SystemExit("Expected android/build.gradle.kts was not generated")
           text = root.read_text()
-          marker = 'subprojects {\\n    project.evaluationDependsOn(":app")\\n}'
+          marker = 'subprojects {\n    project.evaluationDependsOn(":app")\\n}'
           override = '''subprojects {
               afterEvaluate {
                   (extensions.findByName("android") as? com.android.build.gradle.BaseExtension)?.compileSdkVersion(36)
