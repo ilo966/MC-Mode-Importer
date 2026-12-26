@@ -48,7 +48,7 @@ jobs:
           if not root.exists():
               raise SystemExit("Expected android/build.gradle.kts was not generated")
           text = root.read_text()
-          marker = 'subprojects {\n    project.evaluationDependsOn(":app")\\n}'
+          marker = 'subprojects {\n    project.evaluationDependsOn(":app")\n}'
           override = '''subprojects {
               afterEvaluate {
                   (extensions.findByName("android") as? com.android.build.gradle.BaseExtension)?.compileSdkVersion(36)
